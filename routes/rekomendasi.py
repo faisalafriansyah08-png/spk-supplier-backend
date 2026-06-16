@@ -27,7 +27,7 @@ def rekomendasi():
             return err("Total bobot kriteria aktif = 0. Atur bobot terlebih dahulu.")
 
         for k in kriteria_list:
-            k["bobot_norm"] = round(float(k["bobot"]) / total_bobot_aktif, 6)
+            k["bobot_norm"] = float(k["bobot"]) / float(total_bobot_aktif)
 
         aktif_ids    = [k["id"] for k in kriteria_list]
         placeholders = ",".join(["%s"] * len(aktif_ids))
@@ -81,8 +81,8 @@ def rekomendasi():
 
             for k in kriteria_list:
                 kid        = k["id"]
-                W_j        = k["bobot_norm"]  
-                R_ij       = R[sid].get(kid, 0)
+                W_j        = float(k["bobot_norm"])  
+                R_ij = float(R[sid].get(kid, 0))
                 kontribusi = W_j * R_ij
                 V_i       += kontribusi
 
